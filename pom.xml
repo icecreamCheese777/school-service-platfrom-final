@@ -13,10 +13,20 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>SchoolServicePlatformFinal</name>
     <description>SchoolServicePlatformFinal</description>
+    <packaging>pom</packaging>
     <properties>
         <java.version>1.8</java.version>
         <spring-cloud.version>2021.0.8</spring-cloud.version>
     </properties>
+    <modules>
+        <module>ApiService</module>
+        <module>BlogService</module>
+        <module>EduService</module>
+        <module>UserService</module>
+        <module>Gateway</module>
+        <module>ManagerService</module>
+        <module>PageService</module>
+    </modules>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
