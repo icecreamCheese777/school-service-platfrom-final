@@ -1,0 +1,27 @@
+
+spring:
+  application:
+    name: edu-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://183.129.189.61:18123/edu_service?useSSL=false
+    username: root
+    password: 123456
+  config:
+    import: optional:nacos:application.yml,optional:nacos:ext-option.yml
+  cloud:
+    nacos:
+      config:
+        group: EDU_GROUP
+        server-addr: 172.17.0.1:8848
+    loadbalancer:
+      nacos:
+        enabled: true
+    bootstrap:
+      enabled:true
+
+server:
+  address: 0.0.0.0
+  port: 8082
+  servlet:
+    context-path: /
