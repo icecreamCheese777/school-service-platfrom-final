@@ -1,0 +1,31 @@
+package com.hz.userservice.mapper;
+
+import com.hz.userservice.model.entity.UserEntity;
+import org.apache.ibatis.annotations.*;
+
+import java.util.List;
+
+@Mapper
+public interface UserMapper {
+
+    @Select("select * from users where id = #{id}")
+    public UserEntity findById(@Param("id") int id);
+
+    @Select("select * from users where username = #{username}")
+    public UserEntity findByUsername(@Param("username") String username);
+
+    @Select("select * from users")
+    public List<UserEntity> allUser();
+
+    @Insert("insert into users values (null,#{username},#{realname},#{student_id},#{pwd_salt},#{pwd},#{pwd_valid_date},#{user_type},#{pwd_error_count},#{class_id},#{grade_id})")
+    public int addUser(UserEntity userEntity);
+
+    @Delete("delete from users where id=#{id}")
+    public int deleteUserById(@Param("id") int id);
+
+    @Update("update users set pwd = #{pwd},pwd_valid_date = #{validDate} where id = #{userId}")
+    public int updatePwd(@Param("id") int userId,@Param("pwd") String pwd,@Param("pwd_valid_date") long validDate);
+
+    @Update("update users set pwd_error_count = #{errorCount} where id = #{userId}")
+    public int updatePwdErrorCount(@Param("id") int userId,@Param("pwd_error_count") int errorCount);
+}
