@@ -18,7 +18,7 @@ spring:
       nacos:
         enabled: true
     bootstrap:
-      enabled:true
+      enabled: true
 
 server:
   address: 0.0.0.0
