@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: true
+        server-addr: 172.17.0.1:8848
+        group: USE_GROUP
+        refresh-enabled: true
+        enabled: true
+        shared-configs:
+          - data-id: application.yml
+        extension-configs:
+          - data-id: ext-option.yml
+      discovery:
+        server-addr: 127.17.0.1:848
+        enabled: true

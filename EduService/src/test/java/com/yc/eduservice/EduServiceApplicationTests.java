@@ -1,4 +1,4 @@
-package com.hz.eduservice;
+package com.yc.eduservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
