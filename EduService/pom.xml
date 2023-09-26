@@ -86,6 +86,13 @@
 			<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
 			<version>2021.0.5.0</version>
 		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
