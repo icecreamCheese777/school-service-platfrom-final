@@ -43,4 +43,9 @@ public class BlogServiceImpl implements BlogService {
         return blogMapper.addBlog(blogEntity);
 
     }
+
+    @Override
+    public BlogEntity viewBlog(Integer id) {
+        return blogMapper.selectBlog(id);
+    }
 }

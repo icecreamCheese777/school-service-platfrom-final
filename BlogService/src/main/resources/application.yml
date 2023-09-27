@@ -8,6 +8,9 @@ spring:
     url: jdbc:mysql://183.129.189.61:18123/blog_service?useSSL=false
     username: root
     password: 123456
+  redis:
+      host: 183.129.189.61
+      port: 18124
   config:
     import: optional:nacos:application.yml,optional:nacos:ext-option.yml
   cloud:

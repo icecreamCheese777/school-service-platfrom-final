@@ -2,11 +2,9 @@ package com.hz.blogservice.controller;
 
 
 import com.hz.apiservice.model.request.ApiResponse;
+import com.hz.blogservice.model.entity.BlogEntity;
 import com.hz.blogservice.service.BlogService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -22,4 +20,12 @@ public class BlogController {
         int add = blogService.addBlog(title, content, userId, isAnonymous == 1);
         return add > 0 ? ApiResponse.ok(add) : ApiResponse.intError();
     }
+
+    @GetMapping("/view-blog")
+    public String viewBlog(@RequestParam("id") Integer id) {
+        BlogEntity blog = blogService.viewBlog(id);
+        return blog != null ? ApiResponse.ok(blog) : ApiResponse.resNotFound();
+    }
+
+
 }
