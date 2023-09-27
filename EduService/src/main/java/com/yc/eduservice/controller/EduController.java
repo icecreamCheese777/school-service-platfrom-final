@@ -65,8 +65,8 @@ public class EduController {
     }
 
     @PostMapping("/edu-student/my-score")
-    public String myScore(int id) {
-        eduservice.myScore(id);
+    public String myScore(int studentId) {
+        eduservice.myScore(studentId);
         return "success";
     }
 }

@@ -20,5 +20,5 @@ public interface Eduservice {
 
     void applyReExam(int courseId);
 
-    void myScore(int id);
+    void myScore(int studentId);
 }

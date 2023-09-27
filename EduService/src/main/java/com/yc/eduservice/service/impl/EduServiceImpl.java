@@ -46,7 +46,7 @@ public class EduServiceImpl implements Eduservice {
     }
 
     @Override
-    public void myScore(int id) {
+    public void myScore(int studentId) {
 
     }
 }
