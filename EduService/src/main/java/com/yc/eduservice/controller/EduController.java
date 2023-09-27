@@ -1,5 +1,6 @@
 package com.yc.eduservice.controller;
 
+import com.yc.eduservice.model.entities.CourseEntity;
 import com.yc.eduservice.service.Eduservice;
 import feign.Param;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,8 @@ public class EduController {
                             @RequestParam("teacherId") int teacherId, @RequestParam("sectionCount") int sectionCount,
                             @RequestParam("courseTime") String courseTime, @RequestParam("maxStudentCount") int maxStudentCount,
                             @RequestParam("courseProfile") String courseProfile, @RequestParam("textbook") String textbook,
-                            @RequestParam("creditsCount") int creditsCount, @RequestParam("allScore") int allScore, @RequestParam("passScore") int passScore) {
+                            @RequestParam("creditsCount") int creditsCount, @RequestParam("allScore") int allScore,
+                            @RequestParam("passScore") int passScore) {
         eduservice.addCourse(courseName, courseCode, teacherId, sectionCount, courseTime, maxStudentCount, courseProfile, textbook, creditsCount, allScore, passScore);
         return "success";
     }
