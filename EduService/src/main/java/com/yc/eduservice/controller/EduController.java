@@ -53,8 +53,8 @@ public class EduController {
     }
 
     @PostMapping("/edu-managerr/check-score")
-    public String checkScore(@RequestParam("allScore") int courseId, @RequestParam("allScore") int studentId) {
-        eduservice.checkScore(courseId, studentId);
+    public String checkScore(@RequestParam("allScore") int courseId, @RequestParam("allScore") int studentId,@RequestParam("user_score")int userScore) {
+        eduservice.checkScore(courseId, studentId,userScore);
         return "success";
     }
 

@@ -16,7 +16,7 @@ public interface Eduservice {
 
     void viewSelectedStudents(int id);
 
-    void checkScore(int courseId, int studentId);
+    void checkScore(int courseId, int studentId,int userScore);
 
     void applyReExam(int courseId);
 
