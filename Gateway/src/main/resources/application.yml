@@ -1,0 +1,44 @@
+spring:
+  application:
+    name:
+  config:
+    import: optional:nacos:application.yml,optional:nacos:routes.yml
+  cloud:
+    nacos:
+      config:
+        group: GATEWAY
+        server-addr: 10.110.3.82:8848
+      loadbalancer:
+        nacos:
+          enabled: true
+        bootstrap:
+          enabled: true
+        gateway:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: user
+              uri: lb://user-service
+              predicates:
+                -Path=/user/**
+            - id: user-manager
+              uri: lb://user-service
+              predicates:
+                - Path=/edu/**
+            - id: edu-manager
+              uri: lb://edu-service
+              predicates:
+                - Path=/course-manager/**
+            - id: blog
+              uri: lb://blog-service
+              predicates:
+                - Path=/blog/**
+      server:
+        address: 0.0.0.0
+        port: 80
+        servlet:
+          context-path: /
+
+
