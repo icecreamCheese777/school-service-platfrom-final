@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: 192.168.61.1:8848
+        group: BLOG_GROUP
+        refresh-enabled: true
+        enabled: true
+        shared-configs:
+          - data-id: application.yml
+        extension-configs:
+          - data-id: ext-option.yml
+      discovery:
+        server-addr: 192.168.61.1:8848
+        enabled: true
