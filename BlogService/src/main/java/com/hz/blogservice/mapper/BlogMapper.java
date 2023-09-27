@@ -1,10 +1,7 @@
 package com.hz.blogservice.mapper;
 
 import com.hz.blogservice.model.entity.BlogEntity;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 @Mapper
 public interface BlogMapper {
@@ -14,5 +11,11 @@ public interface BlogMapper {
 
     @Select("select * from blogs where id =#{id}")
     BlogEntity selectBlog(@Param("id") Integer id);
+
+    @Delete("delete from blogs where id=#{id}")
+    int delById(@Param("id") Integer id);
+
+    @Update("update blogs set title=#{title} , content=#{content} where id =#{id}")
+    int editBlog(@Param("id") Integer id,@Param("title") String title ,@Param("content") String content);
 
 }

@@ -27,5 +27,15 @@ public class BlogController {
         return blog != null ? ApiResponse.ok(blog) : ApiResponse.resNotFound();
     }
 
+    @GetMapping("/del-blog")
+    public String delBlog(@RequestParam("id") Integer id) {
+        int del = blogService.delBlog(id);
+        return del >0 ? ApiResponse.ok(del) : ApiResponse.intError();
+    }
 
+    @GetMapping("/edit-blog")
+    public String editBlog(@RequestParam("id") Integer id,@RequestParam("title") String title, @RequestParam("content") String content) {
+        int edit = blogService.editBlog(id,title,content);
+        return edit >0 ? ApiResponse.ok(edit) : ApiResponse.intError();
+    }
 }

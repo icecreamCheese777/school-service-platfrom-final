@@ -48,4 +48,14 @@ public class BlogServiceImpl implements BlogService {
     public BlogEntity viewBlog(Integer id) {
         return blogMapper.selectBlog(id);
     }
+
+    @Override
+    public int delBlog(Integer id) {
+        return blogMapper.delById(id);
+    }
+
+    @Override
+    public int editBlog(Integer id, String title, String content) {
+        return blogMapper.editBlog(id,title,content);
+    }
 }
