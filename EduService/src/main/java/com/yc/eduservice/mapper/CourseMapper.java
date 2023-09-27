@@ -18,7 +18,7 @@ public interface CourseMapper {
     public void editCourse(CourseEntity courseEntity);
 //    删除课程
     @Delete("DELETE FROM courses WHERE id = #{id};")
-    public void deleteCourse(int id);
+    public int deleteCourse(int id);
 //    查看课程
     @Select("SELECT * FROM courses WHERE id = #{id};")
     public List<CourseEntity> viewCourse(int id);

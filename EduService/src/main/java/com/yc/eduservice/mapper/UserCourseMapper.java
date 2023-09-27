@@ -20,7 +20,7 @@ public interface UserCourseMapper {
     @Update("UPDATE user_courses SET user_score=#{user_score} WHERE course_id=#{course_id} AND student_user_id=#{student_user_id}")
     public void checkScore(@Param("course_id") int courseId,@Param("student_user_id") int studentId,@Param("user_score")int userScore);
     @Select("SELECT user_score FROM user_courses WHERE course_id=#{course_id} AND student_user_id=#{student_user_id}")
-    public List<CourseEntity> applyReExam(@Param("course_id") int courseId, @Param("student_user_id") int studentId);
+    public int applyReExam(@Param("course_id") int courseId, @Param("student_user_id") int studentId);
     @Select("SELECT course_name ,user_score FROM user_courses WHERE  student_user_id= #{studentId}")
-    public List<CourseEntity> myScore(int studentId);
+    public List<UserCourseEntity> myScore(int studentId);
 }
