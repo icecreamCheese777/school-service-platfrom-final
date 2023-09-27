@@ -12,7 +12,7 @@ import java.util.List;
 public interface CourseMapper {
 //    添加课程
     @Insert("insert into courses values (null, #{course_name}, #{course_code}, #{teacher_realname}, #{teacher_user_id}, #{section_count}, #{course_time}, #{max_student_count}, #{course_profile}, #{textbook}, #{credits_count},#{all_score},#{pass_score});")
-    public void addCourse(CourseEntity courseEntity);
+    public int addCourse(CourseEntity courseEntity);
 //    编辑课程
     @Update("UPDATE courses SET course_name = #{course_name}, course_code = #{course_code},teacher_realname=#{teacher_realname},teacher_user_id=#{teacher_user_id},section_count=#{section_count},course_time=#{course_time},max_student_count=#{max_student_count},course_profile=#{course_profile},textbook=#{textbook},credits_count=#{credits_count},all_score=#{all_score},pass_score=#{pass_score} WHERE id=#{id};")
     public void editCourse(CourseEntity courseEntity);

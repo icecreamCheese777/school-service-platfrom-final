@@ -13,5 +13,5 @@ spring:
         extension-configs:
           - data-id: ext-option.yml
       discovery:
-        server-addr: 127.17.0.1:848
+        server-addr: 172.17.0.1:8848
         enabled: true

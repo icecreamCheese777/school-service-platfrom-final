@@ -28,6 +28,7 @@
         <module>Gateway</module>
         <module>ManagerService</module>
         <module>PageService</module>
+        <module>CommonLibs</module>
     </modules>
     <dependencies>
         <dependency>

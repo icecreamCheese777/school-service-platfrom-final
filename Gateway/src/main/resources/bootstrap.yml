@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: 10.110.3.82:8848
+        group: GATEWAY
+        refresh-enabled: true
+        shared-configs:
+          - data-id: application.yml
+        extension-configs:
+          - data-id: routes.yml
+      discovery:
+        server-addr: 10.110.3.82:8848
+        enabled: true

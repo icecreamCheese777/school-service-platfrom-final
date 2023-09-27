@@ -16,4 +16,10 @@ public interface GradeMapper {
 
     @Select("select * from grades")
     public List<GradeEntity> allGrades();
+
+    @Select("select * from grades where grade_name = #{gradeName};")
+    public GradeEntity findByGradeName(@Param("gradeName") String gradeName);
+
+    @Select("select * from grades where id = #{gradeId};")
+    public GradeEntity findByGradeId(@Param("gradeId") int gradeId);
 }
