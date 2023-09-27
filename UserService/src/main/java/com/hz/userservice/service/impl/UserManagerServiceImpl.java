@@ -1,5 +1,6 @@
 package com.hz.userservice.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.hz.userservice.helper.UserHelper;
 import com.hz.userservice.mapper.ClassMapper;
 import com.hz.userservice.mapper.GradeMapper;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class UserManagerServiceImpl implements UserManagerService {
@@ -130,7 +132,15 @@ public class UserManagerServiceImpl implements UserManagerService {
             return null;
         }
 
-        return null;
+        redisTemplate.opsForValue().set(username, JSON.toJSONString(userEntity),30, TimeUnit.MINUTES);
+
+        return JSON.toJSONString(userEntity);
+    }
+
+    @Override
+    public int logout(String username) {
+        redisTemplate.delete(username);
+        return 1;
     }
 
 
