@@ -10,4 +10,6 @@ public interface UserManagerService {
     int addTeacher(String username,String realname,String password,String schoolId);
 
     int addStudent(String username,String realname,String password,String studentId,Integer gradeId,Integer classId);
+
+    String login(String username,String password,Integer userType);
 }
