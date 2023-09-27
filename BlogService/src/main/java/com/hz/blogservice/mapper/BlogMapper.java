@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Select;
 @Mapper
 public interface BlogMapper {
 
-    @Insert("insert into blogs values (null,#{title},#{content},#{author_id},#{author_username},#{author_realname},#{publish_tim e},#{is_anonymous},#{anonymous_name})")
+    @Insert("insert into blogs values (null,#{title},#{content},#{author_id},#{author_username},#{author_realname},#{publish_time},#{is_anonymous},#{anonymous_name})")
     int addBlog(BlogEntity blogEntity);
 
     @Select("select * from blogs where id =#{id}")
