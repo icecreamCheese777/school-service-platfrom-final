@@ -13,6 +13,8 @@ public interface UserMapper {
 
     @Select("select * from users where username = #{username}")
     public UserEntity findByUsername(@Param("username") String username);
+    @Select("select * from users where username = #{username} and user_type = #{userType}")
+    public UserEntity findByUsernameAndUsertype(@Param("username") String username,@Param("userType") Integer userType);
 
     @Select("select * from users")
     public List<UserEntity> allUser();

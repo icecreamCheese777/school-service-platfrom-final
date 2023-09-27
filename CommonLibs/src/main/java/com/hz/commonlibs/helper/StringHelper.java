@@ -1,4 +1,4 @@
-package com.hz.userservice.helper;
+package com.hz.commonlibs.helper;
 
 import javax.xml.bind.DatatypeConverter;
 import java.security.MessageDigest;

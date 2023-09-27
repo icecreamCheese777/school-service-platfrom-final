@@ -15,5 +15,8 @@ public interface ClassMapper {
     public int deleteClass(@Param("id")int classId);
 
     @Select("select * from classes where grade_id = #{gradeId}")
-    public List<ClassEntity> gradeClasses(@Param("id") int gradeId);
+    public List<ClassEntity> gradeClasses(@Param("gradeId") int gradeId);
+
+    @Select("select * from classes where class_name = #{className};")
+    public ClassEntity findByClassName(@Param("className") String className);
 }

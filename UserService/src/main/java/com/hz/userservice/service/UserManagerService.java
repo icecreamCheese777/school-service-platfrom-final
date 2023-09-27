@@ -1,0 +1,13 @@
+package com.hz.userservice.service;
+
+public interface UserManagerService {
+    int addGrade(String gradeName,String gradeYear);
+
+    int addClass(String className,int gradeId);
+
+    int addManager(String username,String realname,String password);
+
+    int addTeacher(String username,String realname,String password,String schoolId);
+
+    int addStudent(String username,String realname,String password,String studentId,Integer gradeId,Integer classId);
+}
