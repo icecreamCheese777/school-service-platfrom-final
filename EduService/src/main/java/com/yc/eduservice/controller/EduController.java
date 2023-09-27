@@ -61,8 +61,8 @@ public class EduController {
     }
 
     @PostMapping("/edu-studentr/apply-re-exam")
-    public String applyReExam(int courseId) {
-        eduservice.applyReExam(courseId);
+    public String applyReExam(int courseId, int studentId) {
+        eduservice.applyReExam(courseId,studentId);
         return "success";
     }
 

@@ -19,4 +19,7 @@ public interface ClassMapper {
 
     @Select("select * from classes where class_name = #{className};")
     public ClassEntity findByClassName(@Param("className") String className);
+
+    @Select("select * from classes where id = #{classId};")
+    public ClassEntity findByClassId(@Param("classId") Integer classId);
 }

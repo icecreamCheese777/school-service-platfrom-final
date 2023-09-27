@@ -9,7 +9,10 @@ import java.util.List;
 public interface UserMapper {
 
     @Select("select * from users where id = #{id}")
-    public UserEntity findById(@Param("id") int id);
+    public UserEntity findById(@Param("id") Integer id);
+
+    @Select("select * from users where id = #{id} and user_type = 3")
+    public UserEntity findStudentById(@Param("id") Integer id);
 
     @Select("select * from users where username = #{username}")
     public UserEntity findByUsername(@Param("username") String username);

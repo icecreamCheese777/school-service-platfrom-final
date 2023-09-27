@@ -9,6 +9,7 @@ import com.hz.userservice.model.entity.GradeEntity;
 import com.hz.userservice.model.entity.UserEntity;
 import com.hz.userservice.model.enums.UserTypeEnum;
 import com.hz.userservice.service.UserManagerService;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -22,6 +23,8 @@ public class UserManagerServiceImpl implements UserManagerService {
     ClassMapper classMapper;
     @Resource
     UserMapper userMapper;
+    @Resource
+    RedisTemplate redisTemplate;
     @Override
     public int addGrade(String gradeName, String gradeYear) {
         if (gradeMapper.findByGradeName(gradeName)!=null){
@@ -115,4 +118,20 @@ public class UserManagerServiceImpl implements UserManagerService {
 
         return userMapper.addUser(userEntity);
     }
+
+    @Override
+    public String login(String username, String password, Integer userType) {
+        UserEntity userEntity=userMapper.findByUsernameAndUsertype(username,userType);
+        if (userEntity==null){
+            return null;
+        }
+        String enterPwd=UserHelper.createNewPwd(password,userEntity.getPwd_salt());
+        if (!enterPwd.equals(userEntity.getPwd())){
+            return null;
+        }
+
+        return null;
+    }
+
+
 }

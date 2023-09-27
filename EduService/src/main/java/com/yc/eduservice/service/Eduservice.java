@@ -1,5 +1,10 @@
 package com.yc.eduservice.service;
 
+import com.yc.eduservice.model.entities.CourseEntity;
+import com.yc.eduservice.model.entities.UserCourseEntity;
+
+import java.util.List;
+
 public interface Eduservice {
 
     int addCourse(String courseName, String courseCode, Integer teacherId,
@@ -10,15 +15,15 @@ public interface Eduservice {
                     int sectionCount,String courseTime,int maxStudentCount,
                     String courseProfile,String textbook,int creditsCount,int allScore,int passScore);
 
-    void deleteCourse(int id);
+    int deleteCourse(int id);
 
-    void viewCourse(int id);
+    List<CourseEntity> viewCourse(int id);
 
-    void viewSelectedStudents(int id);
+    List<UserCourseEntity> viewSelectedStudents(int id);
 
     void checkScore(int courseId, int studentId,int userScore);
 
-    void applyReExam(int courseId);
+    String  applyReExam(int courseId,int studentId);
 
-    void myScore(int studentId);
+    List<UserCourseEntity> myScore(int studentId);
 }
