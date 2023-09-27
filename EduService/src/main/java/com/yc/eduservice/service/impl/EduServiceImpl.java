@@ -8,7 +8,9 @@ import com.yc.eduservice.service.Eduservice;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class EduServiceImpl implements Eduservice {
@@ -67,13 +69,17 @@ public class EduServiceImpl implements Eduservice {
     }
 
     @Override
-    public List<CourseEntity> viewCourse(int id) {
-        return courseMapper.viewCourse(id);
+    public CourseEntity viewCourse(int id) {
+        return courseMapper.viewCourse(id).get(0);
     }
 
     @Override
-    public List<UserCourseEntity> viewSelectedStudents(int id) {
-        return userCourseMapper.viewSelectedStudents(id);
+    public Map viewSelectedStudents(int id) {
+        Map<Integer, String > map = new HashMap<>();
+        for (UserCourseEntity userCourseEntity : userCourseMapper.viewSelectedStudents(id)) {
+            map.put(userCourseEntity.getStudent_user_id(), userCourseEntity.getStudent_realname());
+        }
+        return map;
     }
 
     @Override
@@ -87,13 +93,12 @@ public class EduServiceImpl implements Eduservice {
 
     @Override
     public String applyReExam(int courseId, int studentId) {
-        List<CourseEntity> courseEntities = viewCourse(courseId);
+        CourseEntity courseEntities = viewCourse(courseId);
         int userScore = userCourseMapper.applyReExam(courseId, studentId);
         if (userScore != 0) {
-            if (userScore >= courseEntities.get(0).getPass_score()) {
+            if (userScore >= courseEntities.getPass_score()) {
                 return "pass";
-            }
-            else{
+            } else {
                 return "re";
             }
         } else {
@@ -102,7 +107,13 @@ public class EduServiceImpl implements Eduservice {
     }
 
     @Override
-    public List<UserCourseEntity> myScore(int studentId) {
-        return userCourseMapper.myScore(studentId);
+    public Map myScore(int studentId) {
+//        List<UserCourseEntity>userCourseEntities=userCourseMapper.myScore(studentId);
+        Map<String, Integer> map = new HashMap<>();
+        for (UserCourseEntity userCourseEntity : userCourseMapper.myScore(studentId)) {
+            map.put(userCourseEntity.getCourse_name(), userCourseEntity.getUser_score());
+        }
+        return map;
+//        return userCourseMapper.myScore(studentId);
     }
 }

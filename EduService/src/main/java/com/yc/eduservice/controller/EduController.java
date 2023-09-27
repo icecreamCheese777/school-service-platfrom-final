@@ -1,6 +1,7 @@
 package com.yc.eduservice.controller;
 
 import com.yc.eduservice.model.entities.CourseEntity;
+import com.yc.eduservice.model.entities.UserCourseEntity;
 import com.yc.eduservice.service.Eduservice;
 import feign.Param;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 public class EduController {
@@ -43,32 +46,29 @@ public class EduController {
     }
 
     @PostMapping("/edu-manager/view-course")
-    public String viewCourse(int id) {
-        eduservice.viewCourse(id);
-        return "success";
+    public CourseEntity viewCourse(int id) {
+        return  eduservice.viewCourse(id);
+
     }
 
     @PostMapping("/edu-manager/view-selected-students")
-    public String viewSelectedStudents(int id) {
-        eduservice.viewSelectedStudents(id);
-        return "success";
+    public Map viewSelectedStudents(int id) {
+        return eduservice.viewSelectedStudents(id);
     }
 
-    @PostMapping("/edu-managerr/check-score")
-    public String checkScore(@RequestParam("allScore") int courseId, @RequestParam("allScore") int studentId,@RequestParam("user_score")int userScore) {
+    @PostMapping("/edu-manager/check-score")
+    public String checkScore(@RequestParam("courseId") int courseId, @RequestParam("studentId") int studentId,@RequestParam("userScore")int userScore) {
         eduservice.checkScore(courseId, studentId,userScore);
         return "success";
     }
 
     @PostMapping("/edu-studentr/apply-re-exam")
     public String applyReExam(int courseId, int studentId) {
-        eduservice.applyReExam(courseId,studentId);
-        return "success";
+        return eduservice.applyReExam(courseId,studentId);
     }
 
     @PostMapping("/edu-student/my-score")
-    public String myScore(int studentId) {
-        eduservice.myScore(studentId);
-        return "success";
+    public Map myScore(int studentId) {
+        return eduservice.myScore(studentId);
     }
 }

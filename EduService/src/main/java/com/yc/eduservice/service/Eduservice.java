@@ -4,6 +4,7 @@ import com.yc.eduservice.model.entities.CourseEntity;
 import com.yc.eduservice.model.entities.UserCourseEntity;
 
 import java.util.List;
+import java.util.Map;
 
 public interface Eduservice {
 
@@ -17,13 +18,13 @@ public interface Eduservice {
 
     int deleteCourse(int id);
 
-    List<CourseEntity> viewCourse(int id);
+    CourseEntity viewCourse(int id);
 
-    List<UserCourseEntity> viewSelectedStudents(int id);
+    Map viewSelectedStudents(int id);
 
     void checkScore(int courseId, int studentId,int userScore);
 
     String  applyReExam(int courseId,int studentId);
 
-    List<UserCourseEntity> myScore(int studentId);
+    Map myScore(int studentId);
 }
