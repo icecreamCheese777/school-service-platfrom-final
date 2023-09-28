@@ -1,5 +1,6 @@
 package com.yc.eduservice.controller;
 
+import com.hz.apiservice.model.request.ApiResponse;
 import com.yc.eduservice.model.entities.CourseEntity;
 import com.yc.eduservice.model.entities.UserCourseEntity;
 import com.yc.eduservice.service.Eduservice;
@@ -24,8 +25,10 @@ public class EduController {
                             @RequestParam("courseProfile") String courseProfile, @RequestParam("textbook") String textbook,
                             @RequestParam("creditsCount") int creditsCount, @RequestParam("allScore") int allScore,
                             @RequestParam("passScore") int passScore) {
-        eduservice.addCourse(courseName, courseCode, teacherId, sectionCount, courseTime, maxStudentCount, courseProfile, textbook, creditsCount, allScore, passScore);
-        return "success";
+        int add = eduservice.addCourse(courseName, courseCode, teacherId,
+                sectionCount, courseTime, maxStudentCount, courseProfile,
+                textbook, creditsCount, allScore, passScore);
+        return add > 0 ? ApiResponse.ok(add) : ApiResponse.intError();
     }
 
     @PostMapping("/edu-manager/edit-course")
@@ -47,7 +50,7 @@ public class EduController {
 
     @PostMapping("/edu-manager/view-course")
     public CourseEntity viewCourse(int id) {
-        return  eduservice.viewCourse(id);
+        return eduservice.viewCourse(id);
 
     }
 
@@ -57,14 +60,14 @@ public class EduController {
     }
 
     @PostMapping("/edu-manager/check-score")
-    public String checkScore(@RequestParam("courseId") int courseId, @RequestParam("studentId") int studentId,@RequestParam("userScore")int userScore) {
-        eduservice.checkScore(courseId, studentId,userScore);
+    public String checkScore(@RequestParam("courseId") int courseId, @RequestParam("studentId") int studentId, @RequestParam("userScore") int userScore) {
+        eduservice.checkScore(courseId, studentId, userScore);
         return "success";
     }
 
     @PostMapping("/edu-studentr/apply-re-exam")
     public String applyReExam(int courseId, int studentId) {
-        return eduservice.applyReExam(courseId,studentId);
+        return eduservice.applyReExam(courseId, studentId);
     }
 
     @PostMapping("/edu-student/my-score")
