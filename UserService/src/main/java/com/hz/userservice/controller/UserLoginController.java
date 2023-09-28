@@ -2,10 +2,7 @@ package com.hz.userservice.controller;
 
 import com.hz.apiservice.model.request.ApiResponse;
 import com.hz.userservice.service.UserManagerService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -25,6 +22,7 @@ public class UserLoginController {
         return result>0?ApiResponse.ok(result):ApiResponse.intError();
     }
 
+    @PutMapping("/change-pwd")
     public String changePwd(@RequestParam("userId") Integer userId,@RequestParam("originPwd") String originPwd,@RequestParam("newPwd") String newPwd,@RequestParam("newPwd2") String newPwd2){
         if (!newPwd.equals(newPwd2)){
             return ApiResponse.intError();

@@ -36,7 +36,7 @@ public interface UserMapper {
     public int deleteUserById(@Param("id") int id);
 
     @Update("update users set pwd = #{pwd},pwd_valid_date = #{validDate} where id = #{userId}")
-    public int updatePwd(@Param("id") int userId,@Param("pwd") String pwd,@Param("pwd_valid_date") long validDate);
+    public int updatePwd(@Param("userId") Integer userId,@Param("pwd") String pwd,@Param("validDate") long validDate);
 
     @Update("update users set pwd_error_count = #{errorCount} where id = #{userId}")
     public int updatePwdErrorCount(@Param("id") int userId,@Param("pwd_error_count") int errorCount);
