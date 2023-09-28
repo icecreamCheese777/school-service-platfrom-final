@@ -11,6 +11,6 @@ public interface TeacherApi {
     public String allTeachers();
 
     @GetMapping("/user/teacher-info")
-    public String getTeacherInfo(@RequestParam("teacherId") Integer teacherId);
+    public String getTeacherInfo(@RequestParam("id") Integer teacherId);
 
 }

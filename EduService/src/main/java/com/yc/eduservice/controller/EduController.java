@@ -33,11 +33,11 @@ public class EduController {
 
     @PostMapping("/edu-manager/edit-course")
     public String editCourse(@RequestParam("id") int id, @RequestParam("courseName") String courseName,
-                             @RequestParam("courseCode") String courseCode, @RequestParam("courseName") int teacherId,
-                             @RequestParam("sectionCount") int sectionCount, @RequestParam("courseName") String courseTime,
-                             @RequestParam("maxStudentCount") int maxStudentCount, @RequestParam("courseName") String courseProfile,
-                             @RequestParam("textbook") String textbook, @RequestParam("courseName") int creditsCount,
-                             @RequestParam("allScore") int allScore, @RequestParam("courseName") int passScore) {
+                             @RequestParam("courseCode") String courseCode, @RequestParam("teacherId") int teacherId,
+                             @RequestParam("sectionCount") int sectionCount, @RequestParam("courseTime") String courseTime,
+                             @RequestParam("maxStudentCount") int maxStudentCount, @RequestParam("courseProfile") String courseProfile,
+                             @RequestParam("textbook") String textbook, @RequestParam("creditsCount") int creditsCount,
+                             @RequestParam("allScore") int allScore, @RequestParam("passScore") int passScore) {
         eduservice.editCourse(id, courseName, courseCode, teacherId, sectionCount, courseTime, maxStudentCount, courseProfile, textbook, creditsCount, allScore, passScore);
         return "success";
     }

@@ -43,12 +43,15 @@ public class EduServiceImpl implements Eduservice {
 //        courseEntity.setTeacher_user_id(teacherId);
 //        courseEntity.setTeacher_realname("yc");
         ApiResponse apiResponse= JSON.parseObject(teacherApi.getTeacherInfo(teacherId),ApiResponse.class);
+//        System.out.println(apiResponse.toString());
         if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())){
+//            System.out.println("no add");
             return 0;
         }
         TeacherDTO teacherDTO=JSON.parseObject(JSON.toJSONString(apiResponse.getData()),TeacherDTO.class);
         courseEntity.setTeacher_user_id(teacherId);
         courseEntity.setTeacher_realname(teacherDTO.getRealname());
+//        System.out.println("add success");
         return courseMapper.addCourse(courseEntity);
     }
 
@@ -66,8 +69,16 @@ public class EduServiceImpl implements Eduservice {
         courseEntity.setAll_score(allScore);
         courseEntity.setPass_score(passScore);
         /*test data*/
+//        courseEntity.setTeacher_user_id(teacherId);
+//        courseEntity.setTeacher_realname("yc");
+        ApiResponse apiResponse= JSON.parseObject(teacherApi.getTeacherInfo(teacherId),ApiResponse.class);
+        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())){
+            System.out.println("edit fail");
+        }
+        TeacherDTO teacherDTO=JSON.parseObject(JSON.toJSONString(apiResponse.getData()),TeacherDTO.class);
         courseEntity.setTeacher_user_id(teacherId);
-        courseEntity.setTeacher_realname("yc");
+        courseEntity.setTeacher_realname(teacherDTO.getRealname());
+//        System.out.println("edit success");
         courseMapper.editCourse(courseEntity);
     }
 

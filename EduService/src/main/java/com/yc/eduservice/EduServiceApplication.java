@@ -6,7 +6,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
-@EnableFeignClients
+@EnableFeignClients(basePackages = "com.hz.apiservice.client")
+//@EnableFeignClients
 @EnableDiscoveryClient
 public class EduServiceApplication {
 

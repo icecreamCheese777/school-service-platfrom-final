@@ -1,6 +1,9 @@
 spring:
   application:
     name: edu-service
+  main:
+    allow-bean-definition-overriding: true
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://183.129.189.61:18123/edu_service?useSSL=false
@@ -12,7 +15,7 @@ spring:
     nacos:
       config:
         group: EDU_GROUP
-        server-addr: http://10.110.5.50:8848
+        server-addr:  http://10.101.5.158:8848
     loadbalancer:
       nacos:
         enabled: true

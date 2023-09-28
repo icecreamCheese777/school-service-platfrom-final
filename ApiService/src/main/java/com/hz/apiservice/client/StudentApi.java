@@ -7,5 +7,5 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient("user-service")
 public interface StudentApi {
     @GetMapping("/user/student-info")
-    String studentInfo(@RequestParam("studentId") Integer studentId);
+    String studentInfo(@RequestParam("id") Integer studentId);
 }
