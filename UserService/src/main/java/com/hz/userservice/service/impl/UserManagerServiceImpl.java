@@ -143,5 +143,27 @@ public class UserManagerServiceImpl implements UserManagerService {
         return 1;
     }
 
+    @Override
+    public int changePwd(Integer id, String originPwd, String newPwd) {
+
+        UserEntity userEntity=userMapper.findById(id);
+        String pwd=userEntity.getPwd();
+        String pwd_salt=userEntity.getPwd_salt();
+        if (!pwd.equals(UserHelper.createNewPwd(originPwd,pwd_salt))){
+            return 0;
+        }
+        String newPassword=UserHelper.createNewPwd(newPwd,pwd_salt);
+        if (pwd.equals(newPassword)){
+            return 0;
+        }  
+        if (userMapper.updatePwd(id,newPassword,System.currentTimeMillis()+7*24*3600*1000)>0){
+            redisTemplate.delete(userEntity.getUsername());
+            return 1;
+        }
+        else {
+            return 0;
+        }
+    }
+
 
 }

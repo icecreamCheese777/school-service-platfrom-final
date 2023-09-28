@@ -14,4 +14,6 @@ public interface UserManagerService {
     String login(String username,String password,Integer userType);
 
     int logout(String username);
+
+    int changePwd(Integer id,String originPwd,String newPwd);
 }
