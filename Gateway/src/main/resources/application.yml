@@ -7,7 +7,7 @@ spring:
     nacos:
       config:
         group: GATEWAY
-        server-addr: 10.110.3.82:8848
+        server-addr: 172.17.0.1:8848
       loadbalancer:
         nacos:
           enabled: true
@@ -22,9 +22,13 @@ spring:
             - id: user
               uri: lb://user-service
               predicates:
-                -Path=/user/**
+                - Path=/user/**
             - id: user-manager
               uri: lb://user-service
+              predicates:
+                - Path=/user-manager/**
+            - id: edu
+              uri: lb://edu-service
               predicates:
                 - Path=/edu/**
             - id: edu-manager
