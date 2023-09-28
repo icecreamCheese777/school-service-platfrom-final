@@ -27,4 +27,7 @@ public interface Eduservice {
     String  applyReExam(int courseId,int studentId);
 
     Map myScore(int studentId);
+
+    int selectCourse(int courseId,int studentId);
+    int cancelCourse(int courseId,int studentId);
 }

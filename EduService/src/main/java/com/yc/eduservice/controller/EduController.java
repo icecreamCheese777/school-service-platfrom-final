@@ -65,13 +65,23 @@ public class EduController {
         return "success";
     }
 
-    @PostMapping("/edu-studentr/apply-re-exam")
-    public String applyReExam(int courseId, int studentId) {
+    @PostMapping("/edu-student/apply-re-exam")
+    public String applyReExam(@RequestParam("courseId")int courseId,@RequestParam("studentId") int studentId) {
         return eduservice.applyReExam(courseId, studentId);
     }
 
     @PostMapping("/edu-student/my-score")
     public Map myScore(int studentId) {
         return eduservice.myScore(studentId);
+    }
+//学生选课
+    @PostMapping("/edu-student/select-course")
+    public String selectCourse(@RequestParam("courseId")int courseId,@RequestParam("studentId") int studentId){
+        int select=eduservice.selectCourse(courseId,studentId);
+        return select>0? ApiResponse.ok(select):ApiResponse.intError();
+    }
+    @PostMapping("/edu-student/cancel-course")
+    public String cancelCourse(@RequestParam("courseId")int courseId,@RequestParam("studentId") int studentId){
+        return ApiResponse.ok(eduservice.cancelCourse(courseId,studentId));
     }
 }

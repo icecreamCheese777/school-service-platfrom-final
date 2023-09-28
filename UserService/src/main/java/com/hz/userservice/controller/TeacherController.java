@@ -19,8 +19,8 @@ public class TeacherController {
         return ApiResponse.ok(teacherService.allTeachers());
     }
     @GetMapping("/teacher-info")
-    public String getTeacherInfo(Integer id){
-        TeacherDTO teacherDTO=teacherService.findTeacherById(id);
+    public String getTeacherInfo(Integer teacherId){
+        TeacherDTO teacherDTO=teacherService.findTeacherById(teacherId);
         return teacherDTO!=null?ApiResponse.ok(teacherDTO):ApiResponse.resNotFound();
     }
 }

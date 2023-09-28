@@ -1,7 +1,9 @@
 package com.yc.eduservice.service.impl;
 
 import com.alibaba.fastjson2.JSON;
+import com.hz.apiservice.client.StudentApi;
 import com.hz.apiservice.client.TeacherApi;
+import com.hz.apiservice.model.dto.StudentDTO;
 import com.hz.apiservice.model.dto.TeacherDTO;
 import com.hz.apiservice.model.enums.ApiResponseCodeEnum;
 import com.hz.apiservice.model.request.ApiResponse;
@@ -25,6 +27,8 @@ public class EduServiceImpl implements Eduservice {
     UserCourseMapper userCourseMapper;
     @Resource
     TeacherApi teacherApi;
+    @Resource
+    StudentApi studentApi;
 
     @Override
     public int addCourse(String courseName, String courseCode, Integer teacherId, Integer sectionCount, String courseTime, Integer maxStudentCount, String courseProfile, String textbook, Integer creditsCount, Integer allScore, Integer passScore) {
@@ -42,13 +46,13 @@ public class EduServiceImpl implements Eduservice {
         /*test data*/
 //        courseEntity.setTeacher_user_id(teacherId);
 //        courseEntity.setTeacher_realname("yc");
-        ApiResponse apiResponse= JSON.parseObject(teacherApi.getTeacherInfo(teacherId),ApiResponse.class);
+        ApiResponse apiResponse = JSON.parseObject(teacherApi.getTeacherInfo(teacherId), ApiResponse.class);
 //        System.out.println(apiResponse.toString());
-        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())){
+        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())) {
 //            System.out.println("no add");
             return 0;
         }
-        TeacherDTO teacherDTO=JSON.parseObject(JSON.toJSONString(apiResponse.getData()),TeacherDTO.class);
+        TeacherDTO teacherDTO = JSON.parseObject(JSON.toJSONString(apiResponse.getData()), TeacherDTO.class);
         courseEntity.setTeacher_user_id(teacherId);
         courseEntity.setTeacher_realname(teacherDTO.getRealname());
 //        System.out.println("add success");
@@ -71,11 +75,11 @@ public class EduServiceImpl implements Eduservice {
         /*test data*/
 //        courseEntity.setTeacher_user_id(teacherId);
 //        courseEntity.setTeacher_realname("yc");
-        ApiResponse apiResponse= JSON.parseObject(teacherApi.getTeacherInfo(teacherId),ApiResponse.class);
-        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())){
+        ApiResponse apiResponse = JSON.parseObject(teacherApi.getTeacherInfo(teacherId), ApiResponse.class);
+        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())) {
             System.out.println("edit fail");
         }
-        TeacherDTO teacherDTO=JSON.parseObject(JSON.toJSONString(apiResponse.getData()),TeacherDTO.class);
+        TeacherDTO teacherDTO = JSON.parseObject(JSON.toJSONString(apiResponse.getData()), TeacherDTO.class);
         courseEntity.setTeacher_user_id(teacherId);
         courseEntity.setTeacher_realname(teacherDTO.getRealname());
 //        System.out.println("edit success");
@@ -100,7 +104,7 @@ public class EduServiceImpl implements Eduservice {
 
     @Override
     public Map viewSelectedStudents(int id) {
-        Map<Integer, String > map = new HashMap<>();
+        Map<Integer, String> map = new HashMap<>();
         for (UserCourseEntity userCourseEntity : userCourseMapper.viewSelectedStudents(id)) {
             map.put(userCourseEntity.getStudent_user_id(), userCourseEntity.getStudent_realname());
         }
@@ -119,7 +123,7 @@ public class EduServiceImpl implements Eduservice {
     @Override
     public String applyReExam(int courseId, int studentId) {
         CourseEntity courseEntities = viewCourse(courseId);
-        int userScore = userCourseMapper.applyReExam(courseId, studentId);
+        int userScore = userCourseMapper.selectByCourseAndStudentId(courseId, studentId).getUser_score();
         if (userScore != 0) {
             if (userScore >= courseEntities.getPass_score()) {
                 return "pass";
@@ -141,4 +145,38 @@ public class EduServiceImpl implements Eduservice {
         return map;
 //        return userCourseMapper.myScore(studentId);
     }
+
+    @Override
+    public int selectCourse(int courseId, int studentId) {
+        UserCourseEntity userCourseEntity = new UserCourseEntity();
+        if (userCourseMapper.selectByCourseAndStudentId(courseId, studentId) != null) {
+            return 0;
+        }
+        CourseEntity courseEntity = courseMapper.viewCourse(courseId).get(0);
+        if (courseEntity == null) {
+            return 0;
+        }
+        userCourseEntity.setCourse_id(courseId);
+        userCourseEntity.setCourse_name(courseEntity.getCourse_name());
+        userCourseEntity.setCourse_code(courseEntity.getCourse_code());
+        userCourseEntity.setTeacher_user_id(courseEntity.getTeacher_user_id());
+        userCourseEntity.setTeacher_realname(courseEntity.getTeacher_realname());
+        userCourseEntity.setStudent_user_id(studentId);
+//        通过studentId获取学生信息
+        ApiResponse apiResponse = JSON.parseObject(studentApi.studentInfo(studentId), ApiResponse.class);
+        if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())) {
+            return 0;
+        }
+        StudentDTO studentDTO = JSON.parseObject(JSON.toJSONString(apiResponse.getData()), StudentDTO.class);
+
+        userCourseEntity.setStudent_realname(studentDTO.getRealname());
+        userCourseEntity.setUser_score(0);
+        return userCourseMapper.addUserCourse(userCourseEntity);
+    }
+
+    @Override
+    public int cancelCourse(int courseId, int studentId) {
+        return userCourseMapper.deleteStudentCourse(courseId,studentId);
+    }
+
 }
