@@ -39,10 +39,10 @@ spring:
               uri: lb://blog-service
               predicates:
                 - Path=/blog/**
-      server:
-        address: 0.0.0.0
-        port: 80
-        servlet:
-          context-path: /
+server:
+  address: 0.0.0.0
+  port: 80
+  servlet:
+    context-path: /
 
 

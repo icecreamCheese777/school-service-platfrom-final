@@ -7,6 +7,7 @@ spring:
         server-addr: 172.17.0.1:8848
         group: GATEWAY
         refresh-enabled: true
+        enabled: true
         shared-configs:
           - data-id: application.yml
         extension-configs:
