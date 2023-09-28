@@ -14,6 +14,12 @@ public interface UserMapper {
     @Select("select * from users where id = #{id} and user_type = 3")
     public UserEntity findStudentById(@Param("id") Integer id);
 
+    @Select("select * from users where id = #{id} and user_type = 2")
+    public UserEntity findTeacherById(@Param("id") Integer id);
+
+    @Select("select * from users where user_type = 2")
+    public List<UserEntity> getAllTeachers();
+
     @Select("select * from users where username = #{username}")
     public UserEntity findByUsername(@Param("username") String username);
     @Select("select * from users where username = #{username} and user_type = #{userType}")
@@ -21,6 +27,7 @@ public interface UserMapper {
 
     @Select("select * from users")
     public List<UserEntity> allUser();
+
 
     @Insert("insert into users values (null,#{username},#{realname},#{student_id},#{pwd_salt},#{pwd},#{pwd_valid_date},#{user_type},#{pwd_error_count},#{class_id},#{grade_id})")
     public int addUser(UserEntity userEntity);

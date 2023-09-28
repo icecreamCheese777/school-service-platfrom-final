@@ -24,4 +24,12 @@ public class UserLoginController {
         int result= userManagerService.logout(username);
         return result>0?ApiResponse.ok(result):ApiResponse.intError();
     }
+
+    public String changePwd(@RequestParam("userId") Integer userId,@RequestParam("originPwd") String originPwd,@RequestParam("newPwd") String newPwd,@RequestParam("newPwd2") String newPwd2){
+        if (!newPwd.equals(newPwd2)){
+            return ApiResponse.intError();
+        }
+        int result = userManagerService.changePwd(userId,originPwd,newPwd);
+        return result>0?ApiResponse.ok(result):ApiResponse.intError();
+    }
 }
