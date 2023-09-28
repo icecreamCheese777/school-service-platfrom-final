@@ -1,6 +1,6 @@
 spring:
   application:
-    name:
+    name: gateway
   config:
     import: optional:nacos:application.yml,optional:nacos:routes.yml
   cloud:
