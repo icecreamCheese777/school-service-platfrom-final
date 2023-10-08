@@ -1,7 +1,6 @@
 package com.yc.eduservice.mapper;
 
 import com.yc.eduservice.model.entities.CourseEntity;
-import com.yc.eduservice.service.Eduservice;
 import org.apache.ibatis.annotations.*;
 import org.springframework.stereotype.Repository;
 
@@ -22,5 +21,6 @@ public interface CourseMapper {
 //    查看课程
     @Select("SELECT * FROM courses WHERE id = #{id};")
     public List<CourseEntity> viewCourse(int id);
-
+    @Select("SELECT * FROM courses;")
+    public List<CourseEntity> allCourses();
 }

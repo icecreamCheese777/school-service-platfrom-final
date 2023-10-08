@@ -1,16 +1,12 @@
 package com.yc.eduservice.service;
 
 import com.yc.eduservice.model.entities.CourseEntity;
-import com.yc.eduservice.model.entities.UserCourseEntity;
 
-import java.util.List;
 import java.util.Map;
 
-public interface Eduservice {
+public interface StudentService {
 
-    int addCourse(String courseName, String courseCode, Integer teacherId,
-                  Integer sectionCount, String courseTime, Integer maxStudentCount,
-                   String courseProfile, String textbook, Integer creditsCount, Integer allScore, Integer passScore);
+
 
     void editCourse(int id, String courseName,String courseCode,int teacherId,
                     int sectionCount,String courseTime,int maxStudentCount,
@@ -22,7 +18,6 @@ public interface Eduservice {
 
     Map viewSelectedStudents(int id);
 
-    void checkScore(int courseId, int studentId,int userScore);
 
     String  applyReExam(int courseId,int studentId);
 

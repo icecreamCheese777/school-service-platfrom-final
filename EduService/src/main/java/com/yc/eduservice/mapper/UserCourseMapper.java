@@ -1,6 +1,5 @@
 package com.yc.eduservice.mapper;
 
-import com.yc.eduservice.model.entities.CourseEntity;
 import com.yc.eduservice.model.entities.UserCourseEntity;
 import org.apache.ibatis.annotations.*;
 import org.springframework.stereotype.Repository;
@@ -20,7 +19,7 @@ public interface UserCourseMapper {
 
     /*user_courses*/
     @Update("UPDATE user_courses SET user_score=#{user_score} WHERE course_id=#{course_id} AND student_user_id=#{student_user_id}")
-    public void checkScore(@Param("course_id") int courseId, @Param("student_user_id") int studentId, @Param("user_score") int userScore);
+    public int checkScore(@Param("course_id") int courseId, @Param("student_user_id") int studentId, @Param("user_score") int userScore);
 
     @Select("SELECT * FROM user_courses WHERE course_id=#{course_id} AND student_user_id=#{student_user_id}")
     public UserCourseEntity selectByCourseAndStudentId(@Param("course_id") int courseId, @Param("student_user_id") int studentId);
