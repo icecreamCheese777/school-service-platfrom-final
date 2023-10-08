@@ -11,6 +11,7 @@ import com.hz.blogservice.service.BlogService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 @Service
 public class BlogServiceImpl implements BlogService {
@@ -58,4 +59,16 @@ public class BlogServiceImpl implements BlogService {
     public int editBlog(Integer id, String title, String content) {
         return blogMapper.editBlog(id,title,content);
     }
+
+    @Override
+    public List<BlogEntity> allBlogs(){
+        return blogMapper.allBlogs();
+    }
+
+    @Override
+    public List<BlogEntity> myBlogs(Integer userId) {
+        return blogMapper.myBlogs(userId);
+    }
+
+
 }

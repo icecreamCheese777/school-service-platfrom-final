@@ -12,6 +12,7 @@ import javax.annotation.Resource;
 @RequestMapping("/blog")
 public class BlogController {
 
+
     @Resource
     BlogService blogService;
     @PostMapping("/add-blog")
@@ -37,5 +38,15 @@ public class BlogController {
     public String editBlog(@RequestParam("id") Integer id,@RequestParam("title") String title, @RequestParam("content") String content) {
         int edit = blogService.editBlog(id,title,content);
         return edit >0 ? ApiResponse.ok(edit) : ApiResponse.intError();
+    }
+
+    @GetMapping("/all-blogs")
+    public String allBlogs (){
+       return ApiResponse.ok(blogService.allBlogs());
+    }
+
+    @GetMapping("/my-blogs")
+    public String myBlogs(@RequestParam("userId") Integer userId){
+        return ApiResponse.ok(blogService.myBlogs(userId));
     }
 }
