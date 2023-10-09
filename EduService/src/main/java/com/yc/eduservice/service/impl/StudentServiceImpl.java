@@ -153,11 +153,11 @@ public class StudentServiceImpl implements StudentService {
         userCourseEntity.setStudent_user_id(studentId);
 //        通过studentId获取学生信息
         ApiResponse apiResponse = JSON.parseObject(studentApi.studentInfo(studentId), ApiResponse.class);
+        System.out.println(apiResponse.getCode());
         if (!apiResponse.getCode().equals(ApiResponseCodeEnum.SUCCESS.getCode())) {
             return 0;
         }
         StudentDTO studentDTO = JSON.parseObject(JSON.toJSONString(apiResponse.getData()), StudentDTO.class);
-
         userCourseEntity.setStudent_realname(studentDTO.getRealname());
         userCourseEntity.setUser_score(0);
         return userCourseMapper.addUserCourse(userCourseEntity);
