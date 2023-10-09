@@ -20,7 +20,7 @@ public interface CourseMapper {
     public int deleteCourse(int id);
 //    查看课程
     @Select("SELECT * FROM courses WHERE id = #{id};")
-    public List<CourseEntity> viewCourse(int id);
+    public CourseEntity viewCourse(int id);
     @Select("SELECT * FROM courses;")
     public List<CourseEntity> allCourses();
 }

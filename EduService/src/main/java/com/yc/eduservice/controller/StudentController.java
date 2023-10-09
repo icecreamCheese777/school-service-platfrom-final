@@ -17,7 +17,7 @@ public class StudentController {
     @Resource
     CourseService courseService;
 
-    @PostMapping("/edu-manager/edit-course")
+    @PostMapping("/manager/edit-course")
     public String editCourse(@RequestParam("id") int id, @RequestParam("courseName") String courseName,
                              @RequestParam("courseCode") String courseCode, @RequestParam("teacherId") int teacherId,
                              @RequestParam("sectionCount") int sectionCount, @RequestParam("courseTime") String courseTime,
@@ -28,31 +28,31 @@ public class StudentController {
         return "success";
     }
 
-    @PostMapping("/edu-manager/delete-course")
+    @PostMapping("/manager/delete-course")
     public String deleteCourse(int id) {
         studentService.deleteCourse(id);
         return "success";
     }
 
-    @PostMapping("/edu-manager/view-course")
+    @PostMapping("/manager/view-course")
     public CourseEntity viewCourse(int id) {
         return studentService.viewCourse(id);
 
     }
 
-    @PostMapping("/edu-manager/view-selected-students")
+    @PostMapping("/manager/view-selected-students")
     public Map viewSelectedStudents(int id) {
         return studentService.viewSelectedStudents(id);
     }
 
 
 
-    @PostMapping("/edu-student/apply-re-exam")
+    @PostMapping("/student/apply-re-exam")
     public String applyReExam(@RequestParam("courseId")int courseId,@RequestParam("studentId") int studentId) {
         return studentService.applyReExam(courseId, studentId);
     }
 
-    @PostMapping("/edu-student/my-score")
+    @PostMapping("/student/my-score")
     public Map myScore(int studentId) {
         return studentService.myScore(studentId);
     }
@@ -69,5 +69,13 @@ public class StudentController {
     @GetMapping("/all-courses")
     public String allCourses(){
         return ApiResponse.ok(courseService.allCourse());
+    }
+    @GetMapping("/student/selected")
+    public String selected(@RequestParam("studentId")Integer studentId){
+        return ApiResponse.ok(studentService.selectedCourses(studentId));
+    }
+    @GetMapping("/student/selected-info")
+    public String selectedInfo(@RequestParam("courseId")int courseId,@RequestParam("studentId") int studentId){
+       return ApiResponse.ok(studentService.selectedCourseInfo(studentId,courseId));
     }
 }

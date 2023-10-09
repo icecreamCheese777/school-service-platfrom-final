@@ -1,7 +1,9 @@
 package com.yc.eduservice.service;
 
+import com.yc.eduservice.model.dto.UserSelectCourseDTO;
 import com.yc.eduservice.model.entities.CourseEntity;
 
+import java.util.List;
 import java.util.Map;
 
 public interface StudentService {
@@ -17,7 +19,7 @@ public interface StudentService {
     CourseEntity viewCourse(int id);
 
     Map viewSelectedStudents(int id);
-
+    List<UserSelectCourseDTO> selectedCourses(int studentId);
 
     String  applyReExam(int courseId,int studentId);
 
@@ -25,4 +27,5 @@ public interface StudentService {
 
     int selectCourse(int courseId,int studentId);
     int cancelCourse(int courseId,int studentId);
+    UserSelectCourseDTO selectedCourseInfo(Integer studentId,Integer courseId);
 }

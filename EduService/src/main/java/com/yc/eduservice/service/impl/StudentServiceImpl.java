@@ -7,6 +7,7 @@ import com.hz.apiservice.model.dto.StudentDTO;
 import com.hz.apiservice.model.dto.TeacherDTO;
 import com.hz.apiservice.model.enums.ApiResponseCodeEnum;
 import com.hz.apiservice.model.request.ApiResponse;
+import com.yc.eduservice.model.dto.UserSelectCourseDTO;
 import com.yc.eduservice.model.entities.CourseEntity;
 import com.yc.eduservice.model.entities.UserCourseEntity;
 import com.yc.eduservice.service.StudentService;
@@ -15,7 +16,9 @@ import com.yc.eduservice.mapper.UserCourseMapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -69,7 +72,7 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public CourseEntity viewCourse(int id) {
-        return courseMapper.viewCourse(id).get(0);
+        return courseMapper.viewCourse(id);
     }
 
     @Override
@@ -81,6 +84,29 @@ public class StudentServiceImpl implements StudentService {
         return map;
     }
 
+    @Override
+    public List<UserSelectCourseDTO> selectedCourses(int studentId) {
+        List<UserCourseEntity> userCourseEntities=userCourseMapper.selectedCoursesOfStudentId(studentId);
+        List<UserSelectCourseDTO> myCourses=new ArrayList<>();
+        userCourseEntities.forEach(userCourseEntity -> {
+            UserSelectCourseDTO dto=new UserSelectCourseDTO();
+            dto.setCourseId(userCourseEntity.getCourse_id());
+            dto.setCourseCode(userCourseEntity.getCourse_code());
+            dto.setCourseName(userCourseEntity.getCourse_name());
+            dto.setTeacherRealname(userCourseEntity.getTeacher_realname());
+            CourseEntity courseEntity=courseMapper.viewCourse(userCourseEntity.getCourse_id());
+            dto.setSectionCount(courseEntity.getSection_count());
+            dto.setCourseTime(courseEntity.getCourse_time());
+            dto.setCourseProfile(courseEntity.getCourse_profile());
+            dto.setTextbook(courseEntity.getTextbook());
+            dto.setCreditsCount(courseEntity.getCredits_count());
+            dto.setAllScore(courseEntity.getAll_score());
+            dto.setPassScore(courseEntity.getPass_score());
+            dto.setMyScore(userCourseEntity.getUser_score());
+            myCourses.add(dto);
+        });
+        return myCourses;
+    }
 
 
     @Override
@@ -115,7 +141,7 @@ public class StudentServiceImpl implements StudentService {
         if (userCourseMapper.selectByCourseAndStudentId(courseId, studentId) != null) {
             return 0;
         }
-        CourseEntity courseEntity = courseMapper.viewCourse(courseId).get(0);
+        CourseEntity courseEntity = courseMapper.viewCourse(courseId);
         if (courseEntity == null) {
             return 0;
         }
@@ -140,6 +166,26 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public int cancelCourse(int courseId, int studentId) {
         return userCourseMapper.deleteStudentCourse(courseId,studentId);
+    }
+
+    @Override
+    public UserSelectCourseDTO selectedCourseInfo(Integer studentId, Integer courseId) {
+        CourseEntity courseEntity=courseMapper.viewCourse(courseId);
+        UserCourseEntity userCourseEntity=userCourseMapper.selectByCourseAndStudentId(courseId,studentId);
+            UserSelectCourseDTO dto=new UserSelectCourseDTO();
+            dto.setCourseId(userCourseEntity.getCourse_id());
+            dto.setCourseCode(userCourseEntity.getCourse_code());
+            dto.setCourseName(userCourseEntity.getCourse_name());
+            dto.setTeacherRealname(userCourseEntity.getTeacher_realname());
+            dto.setSectionCount(courseEntity.getSection_count());
+            dto.setCourseTime(courseEntity.getCourse_time());
+            dto.setCourseProfile(courseEntity.getCourse_profile());
+            dto.setTextbook(courseEntity.getTextbook());
+            dto.setCreditsCount(courseEntity.getCredits_count());
+            dto.setAllScore(courseEntity.getAll_score());
+            dto.setPassScore(courseEntity.getPass_score());
+            dto.setMyScore(userCourseEntity.getUser_score());
+        return dto;
     }
 
 }

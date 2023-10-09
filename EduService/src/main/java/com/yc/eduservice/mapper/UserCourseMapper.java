@@ -13,10 +13,12 @@ public interface UserCourseMapper {
     @Insert("insert into user_courses values (null,#{course_id},#{course_name},#{course_code},#{student_user_id},#{teacher_user_id},#{student_realname},#{teacher_realname},#{user_score});")
     int addUserCourse(UserCourseEntity userCourseEntity);
 
-    //    查看选择课程的学生的列表
+    //    查看选择课程的学生列表
     @Select("SELECT * FROM user_courses WHERE course_id = #{course_id}")
     public List<UserCourseEntity> viewSelectedStudents(int course_id);
-
+    //查看学生选择的课程列表
+    @Select("SELECT * FROM user_courses WHERE student_user_id = #{studentId}")
+    public List<UserCourseEntity> selectedCoursesOfStudentId(int studentId);
     /*user_courses*/
     @Update("UPDATE user_courses SET user_score=#{user_score} WHERE course_id=#{course_id} AND student_user_id=#{student_user_id}")
     public int checkScore(@Param("course_id") int courseId, @Param("student_user_id") int studentId, @Param("user_score") int userScore);
