@@ -122,6 +122,26 @@ public class UserManagerServiceImpl implements UserManagerService {
     }
 
     @Override
+    public int editManager(Integer id, String username, String realname, String password) {
+        UserEntity userEntity=userMapper.findById(id);
+        if (userEntity!=null){
+            return 0;
+        }
+
+        return userMapper.addUser(userEntity);
+    }
+
+    @Override
+    public int editTeacher(Integer id, String username, String realname, String password, String schoolId) {
+        return 0;
+    }
+
+    @Override
+    public int editStudent(Integer id, String username, String realname, String password, String studentId, Integer gradeId, Integer classId) {
+        return 0;
+    }
+
+    @Override
     public String login(String username, String password, Integer userType) {
         UserEntity userEntity=userMapper.findByUsernameAndUsertype(username,userType);
         if (userEntity==null){
@@ -164,6 +184,5 @@ public class UserManagerServiceImpl implements UserManagerService {
             return 0;
         }
     }
-
 
 }

@@ -47,4 +47,22 @@ public class UserManagerController {
 
         return result>0?ApiResponse.ok(result):ApiResponse.intError();
     }
+
+    @PostMapping("/edit-user")
+    public String addUser(@RequestParam("id") Integer id,@RequestParam("username") String username,@RequestParam("realname") String realname,@RequestParam("password") String password,
+                          @RequestParam("userType") Integer userType,
+                          @RequestParam(value = "studentId",required = false) String studentId,
+                          @RequestParam(value = "gradeId",required = false) Integer gradeId,
+                          @RequestParam(value = "classId",required = false) Integer classId){
+        int result=0;
+        if (userType.equals(UserTypeEnum.MANAGER.getType())){
+            result=userManagerService.addManager(username,realname,password);
+        }else if (userType.equals(UserTypeEnum.TEACHER.getType())){
+            result=userManagerService.addTeacher(username,realname,password,studentId);
+        }else if (userType.equals(UserTypeEnum.STUDENT.getType())){
+            result=userManagerService.addStudent(username,realname,password,studentId,gradeId,classId);
+        }
+
+        return result>0?ApiResponse.ok(result):ApiResponse.intError();
+    }
 }

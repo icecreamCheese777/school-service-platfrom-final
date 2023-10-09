@@ -22,7 +22,7 @@ public class UserLoginController {
         return result>0?ApiResponse.ok(result):ApiResponse.intError();
     }
 
-    @PutMapping("/change-pwd")
+    @PostMapping("/change-pwd")
     public String changePwd(@RequestParam("userId") Integer userId,@RequestParam("originPwd") String originPwd,@RequestParam("newPwd") String newPwd,@RequestParam("newPwd2") String newPwd2){
         if (!newPwd.equals(newPwd2)){
             return ApiResponse.intError();

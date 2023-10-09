@@ -20,7 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>com.hz</groupId>
-            <artifactId>CommonLibs</artifactId>
+            <artifactId>Commonlibs</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
@@ -102,12 +102,7 @@
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.hz</groupId>
-            <artifactId>ApiService</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
+
         <dependency>
             <groupId>org.hibernate.validator</groupId>
             <artifactId>hibernate-validator</artifactId>
