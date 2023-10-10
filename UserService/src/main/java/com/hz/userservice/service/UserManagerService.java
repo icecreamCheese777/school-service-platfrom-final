@@ -11,6 +11,12 @@ public interface UserManagerService {
 
     int addStudent(String username,String realname,String password,String studentId,Integer gradeId,Integer classId);
 
+    int editManager(Integer id,String username,String realname,String password);
+
+    int editTeacher(Integer id,String username,String realname,String password,String schoolId);
+
+    int editStudent(Integer id,String username,String realname,String password,String studentId,Integer gradeId,Integer classId);
+
     String login(String username,String password,Integer userType);
 
     int logout(String username);

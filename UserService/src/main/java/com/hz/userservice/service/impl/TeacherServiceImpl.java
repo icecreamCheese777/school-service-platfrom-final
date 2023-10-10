@@ -24,7 +24,6 @@ public class TeacherServiceImpl implements TeacherService {
         });
         return teacherDTOS;
     }
-
     @Override
     public TeacherDTO findTeacherById(Integer id) {
         UserEntity userEntity = userMapper.findTeacherById(id);

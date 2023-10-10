@@ -28,7 +28,6 @@ public interface UserMapper {
     @Select("select * from users")
     public List<UserEntity> allUser();
 
-
     @Insert("insert into users values (null,#{username},#{realname},#{student_id},#{pwd_salt},#{pwd},#{pwd_valid_date},#{user_type},#{pwd_error_count},#{class_id},#{grade_id})")
     public int addUser(UserEntity userEntity);
 
@@ -40,4 +39,5 @@ public interface UserMapper {
 
     @Update("update users set pwd_error_count = #{errorCount} where id = #{userId}")
     public int updatePwdErrorCount(@Param("id") int userId,@Param("pwd_error_count") int errorCount);
+
 }

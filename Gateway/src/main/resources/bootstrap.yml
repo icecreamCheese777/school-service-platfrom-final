@@ -12,6 +12,7 @@ spring:
           - data-id: application.yml
         extension-configs:
           - data-id: routes.yml
+        enabled: true
       discovery:
         server-addr: 172.17.0.1:8848
         enabled: true
