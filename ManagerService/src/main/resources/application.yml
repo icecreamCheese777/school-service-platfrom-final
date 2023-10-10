@@ -2,7 +2,7 @@ spring:
   application:
     name: manager-service
   config:
-    import: option:nacos:application.yml,option:nacos:ext-option.yml
+    import: optional:nacos:application.yml,optional:nacos:ext-option.yml
   cloud:
     nacos:
       config:

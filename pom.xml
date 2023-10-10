@@ -22,12 +22,12 @@
     </properties>
     <modules>
         <module>ApiService</module>
+        <module>CommonLibs</module>
         <module>BlogService</module>
         <module>EduService</module>
         <module>UserService</module>
         <module>Gateway</module>
         <module>ManagerService</module>
-        <module>CommonLibs</module>
     </modules>
     <dependencies>
         <dependency>
